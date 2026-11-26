@@ -1,5 +1,7 @@
 import XCTest
 import WebKit
+import QuickLook
+import KHComponents
 @testable import BonsaiPad
 
 final class BonsaiPadTests: XCTestCase {
@@ -113,6 +115,98 @@ final class BonsaiPadTests: XCTestCase {
 		let (data, response) = try await URLSession.shared.data(from: server.baseURL.appendingPathComponent(try XCTUnwrap(opened)))
 		XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
 		XCTAssertEqual(String(decoding: data, as: UTF8.self), html)
+	}
+	@MainActor func testFilesSwitchBetweenImagesPDFTextAndBinaryWithoutCorruptingFiles() async throws {
+		AppPaths.prepare()
+		let folder: String = "File Previews " + UUID().uuidString
+		let root: URL = AppPaths.workspace.appendingPathComponent(folder)
+		try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+		defer { try? FileManager.default.removeItem(at: root) }
+		let image: UIImage = UIGraphicsImageRenderer(size: CGSize(width: 640, height: 360)).image(actions: { context in
+			UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 640, height: 360))
+			("Bonsai image preview" as NSString).draw(at: CGPoint(x: 32, y: 40), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 32), .foregroundColor: UIColor.white])
+		})
+		let png: Data = try XCTUnwrap(image.pngData())
+		try png.write(to: root.appendingPathComponent("image with spaces.png"))
+		let pdf: Data = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 600, height: 800)).pdfData(actions: { context in
+			context.beginPage()
+			("Native PDF preview" as NSString).draw(at: CGPoint(x: 40, y: 40), withAttributes: [.font: UIFont.systemFont(ofSize: 24)])
+		})
+		try pdf.write(to: root.appendingPathComponent("document.pdf"))
+		try "editable text".write(to: root.appendingPathComponent("note.txt"), atomically: true, encoding: .utf8)
+		let binary: Data = Data([0, 255, 1, 128, 0, 25])
+		try binary.write(to: root.appendingPathComponent("opaque.bonsaibinary"))
+		let controller: FilesViewController = FilesViewController()
+		let scene: UIWindowScene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first)
+		let previous: UIWindow? = scene.keyWindow
+		let stack: StackControllerViewController = StackControllerViewController(rootViewController: controller)
+		let window: UIWindow = UIWindow(windowScene: scene)
+		window.overrideUserInterfaceStyle = .dark
+		window.rootViewController = stack
+		window.makeKeyAndVisible()
+		defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKeyAndVisible() }
+		stack.view.layoutIfNeeded()
+		let table: UITableView = try XCTUnwrap(controller.view.subviews.compactMap({ $0 as? UITableView }).first)
+		let editor: UITextView = try XCTUnwrap(controller.view.subviews.compactMap({ $0 as? UITextView }).first)
+		let save: UIButton = try XCTUnwrap(controller.view.subviews.compactMap({ $0 as? UIButton }).first(where: { $0.accessibilityIdentifier == "button.Save" }))
+		let open: UIButton = try XCTUnwrap(controller.view.subviews.compactMap({ $0 as? UIButton }).first(where: { $0.accessibilityIdentifier == "button.Preview" }))
+		let select: (String, Bool) throws -> Void = { name, directory in
+			let path: String = name.isEmpty ? folder : folder + "/" + name
+			let row: Int = try XCTUnwrap(self.fileRow(controller, table: table, path: path, directory: directory))
+			controller.tableView(table, didSelectRowAt: IndexPath(row: row, section: 0))
+			controller.view.layoutIfNeeded()
+		}
+		try select("", true)
+		try select("image with spaces.png", false)
+		let background: TransparentBackgroundView = try XCTUnwrap(controller.view.subviews.compactMap({ $0 as? TransparentBackgroundView }).first)
+		let picture: UIImageView = try XCTUnwrap(background.subviews.compactMap({ $0 as? UIImageView }).first)
+		for _ in 0..<50 { if picture.image != nil { break }; try await Task.sleep(nanoseconds: 100_000_000) }
+		XCTAssertNotNil(picture.image)
+		XCTAssertFalse(background.isHidden)
+		XCTAssertTrue(editor.isHidden)
+		XCTAssertFalse(save.isEnabled)
+		XCTAssertEqual(open.currentTitle, "Expand")
+		self.capturePreview(window, name: "files-image")
+		open.sendActions(for: .touchUpInside)
+		try await Task.sleep(nanoseconds: 650_000_000)
+		let viewer: KHImageViewerContainerViewController = try XCTUnwrap(stack.currentChildViewController as? KHImageViewerContainerViewController)
+		XCTAssertTrue(viewer.sourceImageView === picture)
+		XCTAssertTrue(picture.isHidden)
+		self.capturePreview(window, name: "files-image-expanded")
+		let dismissed: XCTestExpectation = expectation(description: "Image zooms back to source")
+		stack.dismissStackContainer(viewer, animated: true, completion: { dismissed.fulfill() })
+		await fulfillment(of: [dismissed], timeout: 3)
+		XCTAssertFalse(picture.isHidden)
+		try select("document.pdf", false)
+		XCTAssertNotNil(controller.children.first(where: { $0 is QLPreviewController }))
+		XCTAssertEqual(controller.numberOfPreviewItems(in: QLPreviewController()), 1)
+		XCTAssertTrue(editor.isHidden)
+		XCTAssertFalse(save.isEnabled)
+		try await Task.sleep(nanoseconds: 600_000_000)
+		self.capturePreview(window, name: "files-pdf")
+		try select("opaque.bonsaibinary", false)
+		XCTAssertTrue(controller.children.isEmpty)
+		XCTAssertTrue(background.isHidden)
+		XCTAssertFalse(editor.isHidden)
+		XCTAssertFalse(editor.isEditable)
+		XCTAssertFalse(save.isEnabled)
+		XCTAssertEqual(open.currentTitle, "Share")
+		XCTAssertTrue(editor.text.contains("no built-in preview"))
+		save.sendActions(for: .touchUpInside)
+		XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("opaque.bonsaibinary")), binary)
+		try select("image with spaces.png", false)
+		try select("note.txt", false)
+		try await Task.sleep(nanoseconds: 500_000_000)
+		XCTAssertEqual(editor.text, "editable text")
+		XCTAssertTrue(editor.isEditable)
+		XCTAssertTrue(save.isEnabled)
+		XCTAssertTrue(background.isHidden, "Late image decode must not replace the selected text file")
+		XCTAssertEqual(open.currentTitle, "Preview")
+		XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("image with spaces.png")), png)
+	}
+	@MainActor private func capturePreview(_ window: UIWindow, name: String) {
+		let image: UIImage = UIGraphicsImageRenderer(bounds: window.bounds).image(actions: { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) })
+		try? image.pngData()?.write(to: AppPaths.diagnostics.appendingPathComponent(name + ".png"), options: .atomic)
 	}
 	@MainActor private func fileRow(_ controller: FilesViewController, table: UITableView, path: String, directory: Bool = false) -> Int? {
 		return (0..<controller.tableView(table, numberOfRowsInSection: 0)).first(where: { index in

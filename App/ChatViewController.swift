@@ -7,6 +7,8 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
 	weak var agent: AgentSession?
 	private(set) var pendingImages: [ChatImage] = []
 	private var importingImage: Bool = false
+	private var imageViewer: ChatImageViewerContainer?
+	private var deferredTranscript: [ChatMessage]?
 	private var displayedMessages: [ChatMessage] = []
 	private var rowHeights: [CGFloat] = []
 	private var measuredWidth: CGFloat = -1
@@ -25,9 +27,9 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
 			self.pendingImages.remove(at: index)
 			self.refreshAttachments()
 		}
-		self._view.images.onOpen = { [weak self] index in
+		self._view.images.onOpen = { [weak self] index, source in
 			guard let self, index < self.pendingImages.count else { return }
-			self.showImage(self.pendingImages[index])
+			self.showImage(self.pendingImages[index], source: source)
 		}
 		self._view.table.register(ChatCell.self, forCellReuseIdentifier: "chat")
 	}
@@ -138,12 +140,23 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
 		alert.addAction(UIAlertAction(title: "OK", style: .default))
 		self.present(alert, animated: true)
 	}
-	private func showImage(_ image: ChatImage) {
-		guard let url: URL = try? ChatImageStore.url(for: image) else { return }
-		let viewer: KHImageViewerViewController = KHImageViewerViewController(imageInfo: .init(thumbnailImage: ChatImageStore.thumbnail(image), imageURL: url))
+	private func showImage(_ image: ChatImage, source: UIImageView) {
+		guard let stack: StackControllerViewController = self._stackController, let url: URL = try? ChatImageStore.url(for: image) else { return }
+		self.view.endEditing(true)
+		let viewer: ChatImageViewerContainer = ChatImageViewerContainer(imageInfo: .init(thumbnailImage: source.image, imageURL: url))
+		viewer.sourceImageView = source
+		viewer.loadViewIfNeeded()
+		viewer.view.accessibilityIdentifier = "chat.imageViewer"
 		viewer.title = image.name
-		viewer.navigationItem.rightBarButtonItem = UIBarButtonItem(systemItem: .done, primaryAction: UIAction(handler: { [weak viewer] _ in viewer?.dismiss(animated: true) }))
-		self.present(UINavigationController(rootViewController: viewer), animated: true)
+		viewer.onDismiss = { [weak self] in
+			guard let self else { return }
+			self.imageViewer = nil
+			let messages: [ChatMessage]? = self.deferredTranscript
+			self.deferredTranscript = nil
+			if let messages { self.updateTranscript(messages) }
+		}
+		self.imageViewer = viewer
+		stack.presentStackContainer(viewer, animated: true)
 	}
 	func refresh() {
 		guard self.isViewLoaded, let agent: AgentSession = self.agent else { return }
@@ -156,6 +169,12 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
 	/// Render a stable snapshot; status-only refreshes need no table reload.
 	func updateTranscript(_ messages: [ChatMessage]) {
 		self.loadViewIfNeeded()
+		// Keep the animation source attached while generation continues behind
+		// the full-screen viewer. Render the latest snapshot after zooming back.
+		if self.imageViewer != nil {
+			if messages != self.displayedMessages { self.deferredTranscript = messages }
+			return
+		}
 		let table: ChatTranscriptTableView = self._view.table
 		let width: CGFloat = table.bounds.width
 		let widthChanged: Bool = width != self.measuredWidth
@@ -210,11 +229,21 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
 	func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		let cell: ChatCell = tableView.dequeueReusableCell(withIdentifier: "chat", for: indexPath) as! ChatCell
 		cell.configure(self.displayedMessages[indexPath.row])
-		cell.onImageSelected = { [weak self] image in self?.showImage(image) }
+		cell.onImageSelected = { [weak self] image, source in self?.showImage(image, source: source) }
 		return cell
 	}
 	func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 		return self.rowHeights[indexPath.row]
+	}
+}
+
+private final class ChatImageViewerContainer: KHImageViewerContainerViewController {
+	var onDismiss: (() -> Void)?
+	override func dismissContent(animated: Bool, animatedUpdates: @escaping () -> Void, completion: @escaping () -> Void) {
+		super.dismissContent(animated: animated, animatedUpdates: animatedUpdates, completion: { [weak self] in
+			completion()
+			self?.onDismiss?()
+		})
 	}
 }
 
@@ -324,9 +353,17 @@ final class ChatTranscriptTableView: UITableView {
 }
 
 final class ChatCell: UITableViewCell {
-	var onImageSelected: ((ChatImage) -> Void)?
+	var onImageSelected: ((ChatImage, UIImageView) -> Void)?
 	private let bubble: UIView = UIView()
 	private let roleLabel: UILabel = UILabel()
+	private let timestampLabel: UILabel = UILabel()
+	private static let timeFormatter: DateFormatter = {
+		let formatter: DateFormatter = DateFormatter()
+		formatter.locale = .autoupdatingCurrent
+		formatter.timeZone = .autoupdatingCurrent
+		formatter.timeStyle = .medium
+		return formatter
+	}()
 	private let body: UILabel = UILabel()
 	private let images: ChatImageStrip = ChatImageStrip()
 	private var message: ChatMessage = ChatMessage(role: "assistant", text: "")
@@ -338,15 +375,20 @@ final class ChatCell: UITableViewCell {
 		self.bubble.layer.borderWidth = 1
 		self.bubble.layer.borderColor = WorkshopStyle.border.cgColor
 		self.roleLabel.font = .systemFont(ofSize: 10, weight: .bold)
+		self.timestampLabel.font = .monospacedDigitSystemFont(ofSize: 10, weight: .medium)
+		self.timestampLabel.textColor = .secondaryLabel
+		self.timestampLabel.textAlignment = .right
+		self.timestampLabel.accessibilityIdentifier = "chat.messageTimestamp"
 		self.body.numberOfLines = 0
 		self.body.textColor = UIColor(white: 0.93, alpha: 1)
 		self.contentView.addSubview(self.bubble)
 		self.bubble.addSubview(self.roleLabel)
+		self.bubble.addSubview(self.timestampLabel)
 		self.bubble.addSubview(self.body)
 		self.bubble.addSubview(self.images)
-		self.images.onOpen = { [weak self] index in
+		self.images.onOpen = { [weak self] index, source in
 			guard let self, let images: [ChatImage] = self.message.images, index < images.count else { return }
-			self.onImageSelected?(images[index])
+			self.onImageSelected?(images[index], source)
 		}
 	}
 	@available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
@@ -367,12 +409,18 @@ final class ChatCell: UITableViewCell {
 		self.images.isHidden = (message.images ?? []).isEmpty
 		self.roleLabel.text = message.role == "user" ? "YOU" : message.role == "tool" ? "TOOL RESULT" : message.kind == "tool" ? "BONSAI · TOOL" : "BONSAI"
 		self.roleLabel.textColor = message.role == "user" ? .systemTeal : WorkshopStyle.accent
+		self.timestampLabel.text = message.timestamp.map({ Self.timeFormatter.string(from: $0) }) ?? "—"
+		self.timestampLabel.accessibilityLabel = message.timestamp.map({ "Message time: " + $0.formatted(date: .abbreviated, time: .standard) }) ?? "Message time not recorded"
 		self.bubble.backgroundColor = message.role == "user" ? UIColor(red: 0.13, green: 0.23, blue: 0.29, alpha: 1) : WorkshopStyle.background
+		self.setNeedsLayout()
 	}
 	override func layoutSubviews() {
 		super.layoutSubviews()
 		self.bubble.frame = self.contentView.bounds.insetBy(dx: 12, dy: 6)
-		self.roleLabel.frame = CGRect(x: 14, y: 10, width: self.bubble.bounds.width - 28, height: 14)
+		let headerWidth: CGFloat = max(0, self.bubble.bounds.width - 28)
+		let timestampWidth: CGFloat = min(ceil(self.timestampLabel.sizeThatFits(CGSize(width: CGFloat.greatestFiniteMagnitude, height: 14)).width), headerWidth * 0.55)
+		self.timestampLabel.zeroedContextualFrame = CGRect(x: self.bubble.bounds.width - 14 - timestampWidth, y: 10, width: timestampWidth, height: 14)
+		self.roleLabel.zeroedContextualFrame = CGRect(x: 14, y: 10, width: max(0, headerWidth - timestampWidth - 8), height: 14)
 		let imageHeight: CGFloat = (self.message.images ?? []).isEmpty ? 0 : 148
 		self.images.frame = CGRect(x: 14, y: 29, width: self.bubble.bounds.width - 28, height: 140)
 		self.body.frame = CGRect(x: 14, y: 29 + imageHeight, width: self.bubble.bounds.width - 28, height: self.bubble.bounds.height - 39 - imageHeight)

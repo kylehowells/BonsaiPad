@@ -71,10 +71,15 @@ struct AgentToolResult {
 
 final class ChatImageStrip: UIView {
 	var onRemove: ((Int) -> Void)?
-	var onOpen: ((Int) -> Void)?
+	var onOpen: ((Int, UIImageView) -> Void)?
 	private var pictures: [UIImageView] = []
+	private var displayedImages: [ChatImage] = []
+	private var removable: Bool = false
 	private var removeButtons: [UIButton] = []
 	func setImages(_ images: [ChatImage], removable: Bool) {
+		guard images != self.displayedImages || removable != self.removable else { return }
+		self.displayedImages = images
+		self.removable = removable
 		for view: UIView in self.subviews { view.removeFromSuperview() }
 		self.pictures = []
 		self.removeButtons = []
@@ -103,7 +108,7 @@ final class ChatImageStrip: UIView {
 		}
 		self.setNeedsLayout()
 	}
-	@objc private func openImage(_ gesture: UITapGestureRecognizer) { if let index: Int = gesture.view?.tag { self.onOpen?(index) } }
+	@objc private func openImage(_ gesture: UITapGestureRecognizer) { if let source: UIImageView = gesture.view as? UIImageView { self.onOpen?(source.tag, source) } }
 	override func layoutSubviews() {
 		super.layoutSubviews()
 		let count: CGFloat = CGFloat(max(1, self.pictures.count))

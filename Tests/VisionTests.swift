@@ -1,16 +1,77 @@
 import XCTest
 import UIKit
 import ImageIO
+import KHComponents
 @testable import BonsaiPad
 
 @MainActor final class VisionTests: XCTestCase {
+	func testChatImagesExpandFromTheirThumbnailAndRestoreAfterDismissal() async throws {
+		AppPaths.prepare()
+		let image: UIImage = UIGraphicsImageRenderer(size: CGSize(width: 640, height: 360)).image(actions: { context in
+			UIColor.systemIndigo.setFill(); context.fill(CGRect(x: 0, y: 0, width: 640, height: 360))
+			("Local preview snapshot" as NSString).draw(at: CGPoint(x: 24, y: 40), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 30), .foregroundColor: UIColor.white])
+		})
+		let attachment: ChatImage = try ChatImageStore.save(image, name: "Preview snapshot")
+		defer { if let url: URL = try? ChatImageStore.url(for: attachment) { try? FileManager.default.removeItem(at: url) } }
+		let chat: ChatViewController = ChatViewController()
+		let stack: StackControllerViewController = StackControllerViewController(rootViewController: chat)
+		let scene: UIWindowScene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first)
+		let previous: UIWindow? = scene.keyWindow
+		let window: UIWindow = UIWindow(windowScene: scene)
+		window.overrideUserInterfaceStyle = .dark
+		window.rootViewController = stack
+		window.makeKeyAndVisible()
+		defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKeyAndVisible() }
+		chat.updateTranscript([ChatMessage(role: "tool", text: "Visible Preview snapshot", kind: "result", images: [attachment])])
+		stack.view.layoutIfNeeded()
+		chat._view.table.layoutIfNeeded()
+		let cell: ChatCell = try XCTUnwrap(chat._view.table.cellForRow(at: IndexPath(row: 0, section: 0)) as? ChatCell)
+		func strips(in view: UIView) -> [ChatImageStrip] { return view.subviews.flatMap({ child in (child as? ChatImageStrip).map({ [$0] }) ?? strips(in: child) }) }
+		let transcript: ChatImageStrip = try XCTUnwrap(strips(in: cell).first)
+		let importURL: URL = try ChatImageStore.url(for: attachment)
+		try chat.addImage(from: importURL)
+		defer { for image: ChatImage in chat.pendingImages { if let url: URL = try? ChatImageStore.url(for: image) { try? FileManager.default.removeItem(at: url) } } }
+		chat.view.layoutIfNeeded()
+		for strip: ChatImageStrip in [transcript, chat._view.images] {
+			let source: UIImageView = try XCTUnwrap(strip.subviews.compactMap({ $0 as? UIImageView }).first)
+			let tap: UIGestureRecognizer = try XCTUnwrap(source.gestureRecognizers?.first)
+			_ = strip.perform(NSSelectorFromString("openImage:"), with: tap)
+			try await Task.sleep(nanoseconds: 650_000_000)
+			let viewer: KHImageViewerContainerViewController = try XCTUnwrap(stack.currentChildViewController as? KHImageViewerContainerViewController)
+			XCTAssertTrue(viewer.sourceImageView === source)
+			XCTAssertEqual(viewer.view.accessibilityIdentifier, "chat.imageViewer")
+			XCTAssertNil(chat.presentedViewController, "Image viewer uses the shared full-screen stack, not a navigation sheet")
+			XCTAssertTrue(source.isHidden)
+			chat.updateTranscript([ChatMessage(role: "tool", text: "Visible Preview snapshot", kind: "result", images: [attachment]), ChatMessage(role: "assistant", text: "The screenshot looks correct.")])
+			chat.view.setNeedsLayout()
+			chat.view.layoutIfNeeded()
+			XCTAssertNotNil(source.window, "Streaming must retain the source until dismissal")
+			XCTAssertGreaterThan(viewer._contentViewController._view.scrollView.minimumZoomScale, 0)
+			XCTAssertEqual(viewer.view.bounds, stack.view.bounds)
+			if strip === chat._view.images {
+				strip.setImages(chat.pendingImages, removable: true)
+				XCTAssertTrue(strip.subviews.contains(where: { $0 === source }), "Refresh must retain the transition's source thumbnail")
+			}
+			let screenshot: UIImage = UIGraphicsImageRenderer(bounds: window.bounds).image(actions: { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) })
+			try screenshot.pngData()?.write(to: AppPaths.diagnostics.appendingPathComponent("chat-image-expanded.png"), options: .atomic)
+			let dismissed: XCTestExpectation = expectation(description: "Image returns to chat thumbnail")
+			stack.dismissStackContainer(viewer, animated: true, completion: { dismissed.fulfill() })
+			await fulfillment(of: [dismissed], timeout: 3)
+			XCTAssertFalse(source.isHidden)
+			XCTAssertNil(stack.currentChildViewController)
+			XCTAssertEqual(chat._view.table.numberOfRows(inSection: 0), 2)
+		}
+	}
+
 	func testLegacyChatAndImagePromptOrdering() throws {
 		let legacy: [ChatMessage] = try JSONDecoder().decode([ChatMessage].self, from: Data("[{\"role\":\"user\",\"text\":\"Hello\",\"kind\":\"message\"}]".utf8))
 		XCTAssertNil(legacy.first?.images)
+		XCTAssertNil(legacy.first?.timestamp)
 		let first: ChatImage = ChatImage(filename: "one.jpg", width: 100, height: 80, name: "First")
 		let second: ChatImage = ChatImage(filename: "two.jpg", width: 80, height: 100, name: "Snapshot")
 		let messages: [ChatMessage] = [ChatMessage(role: "user", text: "Look at this <__media__> literal", images: [first]), ChatMessage(role: "assistant", text: "Taking a snapshot"), ChatMessage(role: "tool", text: "Live page", kind: "result", images: [second])]
 		let decoded: [ChatMessage] = try JSONDecoder().decode([ChatMessage].self, from: JSONEncoder().encode(messages))
+		XCTAssertEqual(decoded, messages)
 		XCTAssertEqual(AgentPrompt.images(in: decoded), [first, second])
 		let prompt: String = AgentPrompt.render(decoded, thinking: false)
 		XCTAssertEqual(prompt.components(separatedBy: "<__media__>").count - 1, 2)

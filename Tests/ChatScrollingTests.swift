@@ -3,6 +3,43 @@ import UIKit
 @testable import BonsaiPad
 
 @MainActor final class ChatScrollingTests: XCTestCase {
+	func testMessageTimesPersistThroughStreamingAndFitBesideRoleLabels() async throws {
+		let before: Date = Date()
+		var message: ChatMessage = ChatMessage(role: "assistant", text: "")
+		let created: Date = try XCTUnwrap(message.timestamp)
+		XCTAssertGreaterThanOrEqual(created, before)
+		XCTAssertLessThanOrEqual(created, Date())
+		message.text = "Generated code and tool call"
+		message.kind = "tool"
+		let restored: ChatMessage = try JSONDecoder().decode(ChatMessage.self, from: JSONEncoder().encode(message))
+		XCTAssertEqual(restored.timestamp, created)
+		let legacy: ChatMessage = try JSONDecoder().decode(ChatMessage.self, from: Data("{\"role\":\"assistant\",\"text\":\"Earlier message\",\"kind\":\"message\"}".utf8))
+		XCTAssertNil(legacy.timestamp)
+		let fixture: Fixture = try self.mount(ChatViewController())
+		defer { fixture.close() }
+		fixture.window.overrideUserInterfaceStyle = .dark
+		let history: [ChatMessage] = [ChatMessage(role: "user", text: "Create a simple page.", timestamp: created.addingTimeInterval(-120)), message, ChatMessage(role: "tool", text: "File saved successfully.", kind: "result", timestamp: created.addingTimeInterval(60)), legacy]
+		fixture.chat.updateTranscript(history)
+		await self.settle(fixture.chat)
+		let cell: ChatCell = ChatCell(style: .default, reuseIdentifier: nil)
+		for width: CGFloat in [220, 320, 420] {
+			for item: ChatMessage in history {
+				cell.configure(item)
+				cell.frame = CGRect(x: 0, y: 0, width: width, height: ChatCell.height(item, width: width))
+				cell.setNeedsLayout()
+				cell.layoutIfNeeded()
+				let bubble: UIView = try XCTUnwrap(cell.contentView.subviews.first)
+				let labels: [UILabel] = bubble.subviews.compactMap({ $0 as? UILabel })
+				let timestamp: UILabel = try XCTUnwrap(labels.first(where: { $0.accessibilityIdentifier == "chat.messageTimestamp" }))
+				let role: UILabel = try XCTUnwrap(labels.first)
+				XCTAssertEqual(timestamp.frame.maxX, bubble.bounds.width - 14, accuracy: 0.5)
+				XCTAssertLessThanOrEqual(role.frame.maxX + 8, timestamp.frame.minX)
+				XCTAssertEqual(timestamp.text == "—", item.timestamp == nil)
+			}
+		}
+		let image: UIImage = UIGraphicsImageRenderer(bounds: fixture.chat.view.bounds).image(actions: { _ in fixture.chat.view.drawHierarchy(in: fixture.chat.view.bounds, afterScreenUpdates: true) })
+		try image.pngData()?.write(to: AppPaths.diagnostics.appendingPathComponent("chat-timestamps.png"), options: .atomic)
+	}
 	func testRestoredChatPinsAfterFirstNonzeroLayout() async throws {
 		let chat: ChatViewController = ChatViewController()
 		chat.updateTranscript(self.history())
