@@ -1,0 +1,71 @@
+name: BonsaiPad
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  KHComponents:
+    path: Vendor/KHComponents
+  SwiftBash:
+    path: Vendor/SwiftBash
+targets:
+  BonsaiPad:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [BonsaiLinux.c]
+      - path: Vendor/LinuxRuntime/LinuxRoot.tar.gz
+        buildPhase: resources
+    dependencies:
+      - package: KHComponents
+      - package: SwiftBash
+        products: [BashInterpreter, BashCommandKit, SwiftJSCore, BashSwiftScript]
+      - framework: Vendor/PrismFramework/build-apple/llama.xcframework
+        embed: true
+      - framework: Vendor/Speculation/BonsaiSpeculation.xcframework
+        embed: false
+      - framework: Vendor/LinuxRuntime/BonsaiLinux.xcframework
+        embed: false
+      - sdk: libsqlite3.tbd
+      - sdk: libarchive.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.ikyle.BonsaiPad
+        DEVELOPMENT_TEAM: YOUR_TEAM_ID
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridge.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS:
+          - $(PROJECT_DIR)/Vendor/llama.cpp/include
+          - $(PROJECT_DIR)/Vendor/llama.cpp/ggml/include
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/BonsaiPad.entitlements
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ENABLE_TESTABILITY: YES
+        UI_USER_INTERFACE_STYLE: Dark
+  BonsaiPadTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: BonsaiPad
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.ikyle.BonsaiPadTests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+schemes:
+  BonsaiPad:
+    build:
+      targets:
+        BonsaiPad: all
+    run:
+      config: Release
+    test:
+      config: Debug
+      targets: [BonsaiPadTests]

@@ -1,0 +1,684 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D5662CBAD07BCE9381FF6C /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A53389F38EA7B75BA60D61A5 /* Workspace.swift */; };
+		038E8ED43F900F190BF396F9 /* BashInterpreter in Frameworks */ = {isa = PBXBuildFile; productRef = B9D55ACB6E311D740E734A6F /* BashInterpreter */; };
+		0732716BB87153809F9DB37E /* DemoTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379577025C087AAC55F7C508 /* DemoTimeline.swift */; };
+		09E47BBB00D60C9CF6C5C994 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = B47CFB28EDF3BAB5B7E5BDCF /* libsqlite3.tbd */; };
+		23FE5E483774F5F91CB41E0F /* llama.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F2B6998DCB6B3ACEE82EFB04 /* llama.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		2DEBCC19C22568B450870C98 /* WorkshopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A076BB665E38E2489FB51E /* WorkshopViewController.swift */; };
+		34C975C9F586C7FE9AC38698 /* LinuxShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976FF376F408DD37D51B8CEB /* LinuxShell.swift */; };
+		3BFFCB7D61E11BC9892D4A68 /* BonsaiLinux.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = EF99A3C3B1B37021EBF92E39 /* BonsaiLinux.xcframework */; };
+		445717DE692DFF9C439A2969 /* VisionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FFAB3ECCB8B1D08E4A9909 /* VisionTests.swift */; };
+		49F9DD5DF5B615F0D6CE29B4 /* PreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0AFBFC900CEC09630BE59D /* PreviewServer.swift */; };
+		4EAE85954DB90979A61FFC3C /* AgentSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC4BD16882EF91D91C18FBD /* AgentSession.swift */; };
+		5BE72F91DDFF27E6FE130C8C /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07C77E23B068F6CB18AC5B /* BrowserViewController.swift */; };
+		601139A1179EBFF079D61414 /* BonsaiPadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C876BC433FC4BEFF1FFEA8 /* BonsaiPadTests.swift */; };
+		60D20623DB471A07683D11A4 /* PreviewJavaScriptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E108C1A3381A1C5C004425 /* PreviewJavaScriptTests.swift */; };
+		63962BE9D586B9C3A7D644F4 /* AgentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048540D7CF8AEA7FE6F90748 /* AgentPrompt.swift */; };
+		6944B6A71EE10FFA03B363DF /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2124240B1B2D9AB2CDC539E4 /* ChatMessage.swift */; };
+		6BA580EF9B00110C7D489456 /* KHComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 1B9E091920282F92A85B63D4 /* KHComponents */; };
+		6F7CE76F59F3AEB6360CEECC /* PreviewJavaScriptDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 033B1D046FF7C93DB6A91616 /* PreviewJavaScriptDiagnostics.swift */; };
+		7ED06C710FE8C84E39FF771A /* BashSwiftScript in Frameworks */ = {isa = PBXBuildFile; productRef = 47A511A226700426A716924D /* BashSwiftScript */; };
+		8B0BB4619B28F0F6F34D66E2 /* llama.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2B6998DCB6B3ACEE82EFB04 /* llama.xcframework */; };
+		8C1259F73924EE149CF3D598 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F868CD25164A0DC551B2F3C1 /* AppDelegate.swift */; };
+		958D51D8AFEA8C0E23F80D15 /* WorkspacePanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727F37B476400CCABB8DC57E /* WorkspacePanels.swift */; };
+		A0B3CF4AEBDAF701DBBA3E5F /* LinuxRoot.tar.gz in Resources */ = {isa = PBXBuildFile; fileRef = 24754E84D69B79A0E285DD7A /* LinuxRoot.tar.gz */; };
+		A8AA0411BF13AD5CB5457A74 /* RuntimeDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CEAAF7460EE78372C9F8EA /* RuntimeDiagnostics.swift */; };
+		AC18957608D2EC99823BA425 /* BonsaiRuntime.mm in Sources */ = {isa = PBXBuildFile; fileRef = C902890959DAF2499A4A149C /* BonsaiRuntime.mm */; };
+		BDF075A85A74ED34FB20125B /* ChatScrollDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F869F03A17F28CC1D9ECBDB /* ChatScrollDiagnostics.swift */; };
+		C149960D6213D742A01A6AD0 /* libarchive.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D460616F7CD5943F0FB23F8 /* libarchive.tbd */; };
+		D9EE12FB0C10DEF1CD1504FE /* SwiftJSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 71E85353E86F3BF1D67CF033 /* SwiftJSCore */; };
+		DB0A0FEF355B6C0FAD89E173 /* BenchmarkPrompt.txt in Resources */ = {isa = PBXBuildFile; fileRef = 567B15AB004079494E800CB0 /* BenchmarkPrompt.txt */; };
+		DB4B32405D359B8D0E1A2715 /* ChatScrollingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900A9AD5F5CDB7800BA17BC6 /* ChatScrollingTests.swift */; };
+		DB8F75869F6A39BD6F48E434 /* BonsaiSpeculation.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33B297A3344769D1A1DDA1E5 /* BonsaiSpeculation.xcframework */; };
+		E0064A241BE379535775C1AA /* BashCommandKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2B9054C7ED0A99D93FE48BF7 /* BashCommandKit */; };
+		E607743F2D4904901F863351 /* PreviewJavaScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3116F4EA49ADA65FD4BEE426 /* PreviewJavaScript.swift */; };
+		EDF51252F75C464482281FE2 /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFCD3BE86EA78238B52FAA9 /* ChatViewController.swift */; };
+		F2D7EE53AA1C2DBE00D9F8ED /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5DB4504F16A51F2D18056C /* ModelStore.swift */; };
+		FFA47DF2EF0C84397D955EDC /* ChatImages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73A6918E3EBFD4F3ED32E29 /* ChatImages.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0E1626CD3378AA829B847929 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 161AE2767A30EDD73471C724 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC340FC984D180629688006A;
+			remoteInfo = BonsaiPad;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		844CD7EA4E13D3734537329F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				23FE5E483774F5F91CB41E0F /* llama.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0139BF88976CFAE2C1497692 /* Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
+		033B1D046FF7C93DB6A91616 /* PreviewJavaScriptDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewJavaScriptDiagnostics.swift; sourceTree = "<group>"; };
+		048540D7CF8AEA7FE6F90748 /* AgentPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentPrompt.swift; sourceTree = "<group>"; };
+		07ED8074933101B530DDD1BB /* BonsaiPad.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BonsaiPad.entitlements; sourceTree = "<group>"; };
+		07FFAB3ECCB8B1D08E4A9909 /* VisionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionTests.swift; sourceTree = "<group>"; };
+		0F869F03A17F28CC1D9ECBDB /* ChatScrollDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScrollDiagnostics.swift; sourceTree = "<group>"; };
+		14A076BB665E38E2489FB51E /* WorkshopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopViewController.swift; sourceTree = "<group>"; };
+		2124240B1B2D9AB2CDC539E4 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		21EAA35EFEDC239B9ADB5934 /* KHComponents */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KHComponents; path = ../../Github/KHComponents; sourceTree = SOURCE_ROOT; };
+		24754E84D69B79A0E285DD7A /* LinuxRoot.tar.gz */ = {isa = PBXFileReference; lastKnownFileType = archive.gzip; path = LinuxRoot.tar.gz; sourceTree = "<group>"; };
+		3116F4EA49ADA65FD4BEE426 /* PreviewJavaScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewJavaScript.swift; sourceTree = "<group>"; };
+		33B297A3344769D1A1DDA1E5 /* BonsaiSpeculation.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = BonsaiSpeculation.xcframework; path = Vendor/Speculation/BonsaiSpeculation.xcframework; sourceTree = "<group>"; };
+		379577025C087AAC55F7C508 /* DemoTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTimeline.swift; sourceTree = "<group>"; };
+		39E5B841B2463B49E782E5F9 /* SwiftBash */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwiftBash; path = Vendor/SwiftBash; sourceTree = SOURCE_ROOT; };
+		3AFCD3BE86EA78238B52FAA9 /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		3D460616F7CD5943F0FB23F8 /* libarchive.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libarchive.tbd; path = usr/lib/libarchive.tbd; sourceTree = SDKROOT; };
+		4F5DB4504F16A51F2D18056C /* ModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
+		51E108C1A3381A1C5C004425 /* PreviewJavaScriptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewJavaScriptTests.swift; sourceTree = "<group>"; };
+		567B15AB004079494E800CB0 /* BenchmarkPrompt.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = BenchmarkPrompt.txt; sourceTree = "<group>"; };
+		606EDBD20049CF9679A311EA /* Baseline.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Baseline.entitlements; sourceTree = "<group>"; };
+		6E2CCE6D95C1C5EA65AF3DD3 /* BonsaiLinux.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BonsaiLinux.h; sourceTree = "<group>"; };
+		727F37B476400CCABB8DC57E /* WorkspacePanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePanels.swift; sourceTree = "<group>"; };
+		76C876BC433FC4BEFF1FFEA8 /* BonsaiPadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonsaiPadTests.swift; sourceTree = "<group>"; };
+		7ABE6B07471EA4D6D19E0FF3 /* BonsaiPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BonsaiPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7CC4BD16882EF91D91C18FBD /* AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSession.swift; sourceTree = "<group>"; };
+		8345E665DF3B1993257AD628 /* BonsaiPadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BonsaiPadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		900A9AD5F5CDB7800BA17BC6 /* ChatScrollingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScrollingTests.swift; sourceTree = "<group>"; };
+		934843226AEC1743565F8BFF /* BonsaiPacking.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = BonsaiPacking.hpp; sourceTree = "<group>"; };
+		976FF376F408DD37D51B8CEB /* LinuxShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinuxShell.swift; sourceTree = "<group>"; };
+		A53389F38EA7B75BA60D61A5 /* Workspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workspace.swift; sourceTree = "<group>"; };
+		B0E1CB652390F740A5A3C224 /* BonsaiRuntime.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BonsaiRuntime.h; sourceTree = "<group>"; };
+		B47CFB28EDF3BAB5B7E5BDCF /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		B73A6918E3EBFD4F3ED32E29 /* ChatImages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatImages.swift; sourceTree = "<group>"; };
+		BE07C77E23B068F6CB18AC5B /* BrowserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserViewController.swift; sourceTree = "<group>"; };
+		C902890959DAF2499A4A149C /* BonsaiRuntime.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = BonsaiRuntime.mm; sourceTree = "<group>"; };
+		D48B8D3BD109EA06D1B39549 /* BonsaiSpeculation.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = BonsaiSpeculation.hpp; sourceTree = "<group>"; };
+		E5CEAAF7460EE78372C9F8EA /* RuntimeDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeDiagnostics.swift; sourceTree = "<group>"; };
+		ED0AFBFC900CEC09630BE59D /* PreviewServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewServer.swift; sourceTree = "<group>"; };
+		EF0A29F269ABE322C7EFF8EB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EF99A3C3B1B37021EBF92E39 /* BonsaiLinux.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = BonsaiLinux.xcframework; path = Vendor/LinuxRuntime/BonsaiLinux.xcframework; sourceTree = "<group>"; };
+		F2B6998DCB6B3ACEE82EFB04 /* llama.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = llama.xcframework; path = "Vendor/PrismFramework/build-apple/llama.xcframework"; sourceTree = "<group>"; };
+		F868CD25164A0DC551B2F3C1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0C7AD1BB4140E7D8F2410FA4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BA580EF9B00110C7D489456 /* KHComponents in Frameworks */,
+				038E8ED43F900F190BF396F9 /* BashInterpreter in Frameworks */,
+				E0064A241BE379535775C1AA /* BashCommandKit in Frameworks */,
+				D9EE12FB0C10DEF1CD1504FE /* SwiftJSCore in Frameworks */,
+				7ED06C710FE8C84E39FF771A /* BashSwiftScript in Frameworks */,
+				8B0BB4619B28F0F6F34D66E2 /* llama.xcframework in Frameworks */,
+				DB8F75869F6A39BD6F48E434 /* BonsaiSpeculation.xcframework in Frameworks */,
+				3BFFCB7D61E11BC9892D4A68 /* BonsaiLinux.xcframework in Frameworks */,
+				09E47BBB00D60C9CF6C5C994 /* libsqlite3.tbd in Frameworks */,
+				C149960D6213D742A01A6AD0 /* libarchive.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1BF5E0E19EF3068A20AC423A /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				5066880EDD6ADF799E0C6AAA /* LinuxRuntime */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		38C423AE1D25F077552457CB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EF99A3C3B1B37021EBF92E39 /* BonsaiLinux.xcframework */,
+				33B297A3344769D1A1DDA1E5 /* BonsaiSpeculation.xcframework */,
+				3D460616F7CD5943F0FB23F8 /* libarchive.tbd */,
+				B47CFB28EDF3BAB5B7E5BDCF /* libsqlite3.tbd */,
+				F2B6998DCB6B3ACEE82EFB04 /* llama.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5066880EDD6ADF799E0C6AAA /* LinuxRuntime */ = {
+			isa = PBXGroup;
+			children = (
+				24754E84D69B79A0E285DD7A /* LinuxRoot.tar.gz */,
+			);
+			path = LinuxRuntime;
+			sourceTree = "<group>";
+		};
+		5AAC47A38B88B4B6E4951E4D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				21EAA35EFEDC239B9ADB5934 /* KHComponents */,
+				39E5B841B2463B49E782E5F9 /* SwiftBash */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		5EB65BAF8DCCF6C6C859E283 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7ABE6B07471EA4D6D19E0FF3 /* BonsaiPad.app */,
+				8345E665DF3B1993257AD628 /* BonsaiPadTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		65DF1523244BDC4672284E57 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				048540D7CF8AEA7FE6F90748 /* AgentPrompt.swift */,
+				7CC4BD16882EF91D91C18FBD /* AgentSession.swift */,
+				F868CD25164A0DC551B2F3C1 /* AppDelegate.swift */,
+				606EDBD20049CF9679A311EA /* Baseline.entitlements */,
+				567B15AB004079494E800CB0 /* BenchmarkPrompt.txt */,
+				6E2CCE6D95C1C5EA65AF3DD3 /* BonsaiLinux.h */,
+				934843226AEC1743565F8BFF /* BonsaiPacking.hpp */,
+				07ED8074933101B530DDD1BB /* BonsaiPad.entitlements */,
+				B0E1CB652390F740A5A3C224 /* BonsaiRuntime.h */,
+				C902890959DAF2499A4A149C /* BonsaiRuntime.mm */,
+				D48B8D3BD109EA06D1B39549 /* BonsaiSpeculation.hpp */,
+				0139BF88976CFAE2C1497692 /* Bridge.h */,
+				BE07C77E23B068F6CB18AC5B /* BrowserViewController.swift */,
+				B73A6918E3EBFD4F3ED32E29 /* ChatImages.swift */,
+				2124240B1B2D9AB2CDC539E4 /* ChatMessage.swift */,
+				0F869F03A17F28CC1D9ECBDB /* ChatScrollDiagnostics.swift */,
+				3AFCD3BE86EA78238B52FAA9 /* ChatViewController.swift */,
+				379577025C087AAC55F7C508 /* DemoTimeline.swift */,
+				EF0A29F269ABE322C7EFF8EB /* Info.plist */,
+				976FF376F408DD37D51B8CEB /* LinuxShell.swift */,
+				4F5DB4504F16A51F2D18056C /* ModelStore.swift */,
+				3116F4EA49ADA65FD4BEE426 /* PreviewJavaScript.swift */,
+				033B1D046FF7C93DB6A91616 /* PreviewJavaScriptDiagnostics.swift */,
+				ED0AFBFC900CEC09630BE59D /* PreviewServer.swift */,
+				E5CEAAF7460EE78372C9F8EA /* RuntimeDiagnostics.swift */,
+				14A076BB665E38E2489FB51E /* WorkshopViewController.swift */,
+				A53389F38EA7B75BA60D61A5 /* Workspace.swift */,
+				727F37B476400CCABB8DC57E /* WorkspacePanels.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		74CF663A8B327EEFA21A2681 = {
+			isa = PBXGroup;
+			children = (
+				65DF1523244BDC4672284E57 /* App */,
+				5AAC47A38B88B4B6E4951E4D /* Packages */,
+				C24965D26AB9FD7E69F8433D /* Tests */,
+				1BF5E0E19EF3068A20AC423A /* Vendor */,
+				38C423AE1D25F077552457CB /* Frameworks */,
+				5EB65BAF8DCCF6C6C859E283 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C24965D26AB9FD7E69F8433D /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				76C876BC433FC4BEFF1FFEA8 /* BonsaiPadTests.swift */,
+				900A9AD5F5CDB7800BA17BC6 /* ChatScrollingTests.swift */,
+				51E108C1A3381A1C5C004425 /* PreviewJavaScriptTests.swift */,
+				07FFAB3ECCB8B1D08E4A9909 /* VisionTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8667D54CE31FA68A339C23E8 /* BonsaiPadTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B84155FD8BC3F438B6535BD /* Build configuration list for PBXNativeTarget "BonsaiPadTests" */;
+			buildPhases = (
+				880E8F174AF257B36B6056E0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DCC22AD738E17BA1407E8E07 /* PBXTargetDependency */,
+			);
+			name = BonsaiPadTests;
+			packageProductDependencies = (
+			);
+			productName = BonsaiPadTests;
+			productReference = 8345E665DF3B1993257AD628 /* BonsaiPadTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CC340FC984D180629688006A /* BonsaiPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21C53E083FF413836D863457 /* Build configuration list for PBXNativeTarget "BonsaiPad" */;
+			buildPhases = (
+				F50F108CDA2DABD132216130 /* Sources */,
+				B9F90415AA54ACF443F66861 /* Resources */,
+				0C7AD1BB4140E7D8F2410FA4 /* Frameworks */,
+				844CD7EA4E13D3734537329F /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BonsaiPad;
+			packageProductDependencies = (
+				1B9E091920282F92A85B63D4 /* KHComponents */,
+				B9D55ACB6E311D740E734A6F /* BashInterpreter */,
+				2B9054C7ED0A99D93FE48BF7 /* BashCommandKit */,
+				71E85353E86F3BF1D67CF033 /* SwiftJSCore */,
+				47A511A226700426A716924D /* BashSwiftScript */,
+			);
+			productName = BonsaiPad;
+			productReference = 7ABE6B07471EA4D6D19E0FF3 /* BonsaiPad.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		161AE2767A30EDD73471C724 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CC340FC984D180629688006A = {
+						DevelopmentTeam = YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = ADE559595410D25EB4B3BDEC /* Build configuration list for PBXProject "BonsaiPad" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 74CF663A8B327EEFA21A2681;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8150EC33F7D97FD3E54E3729 /* XCLocalSwiftPackageReference "Vendor/KHComponents" */,
+				7F3E703D3DE4EE77182F8A8A /* XCLocalSwiftPackageReference "Vendor/SwiftBash" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5EB65BAF8DCCF6C6C859E283 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CC340FC984D180629688006A /* BonsaiPad */,
+				8667D54CE31FA68A339C23E8 /* BonsaiPadTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B9F90415AA54ACF443F66861 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB0A0FEF355B6C0FAD89E173 /* BenchmarkPrompt.txt in Resources */,
+				A0B3CF4AEBDAF701DBBA3E5F /* LinuxRoot.tar.gz in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		880E8F174AF257B36B6056E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				601139A1179EBFF079D61414 /* BonsaiPadTests.swift in Sources */,
+				DB4B32405D359B8D0E1A2715 /* ChatScrollingTests.swift in Sources */,
+				60D20623DB471A07683D11A4 /* PreviewJavaScriptTests.swift in Sources */,
+				445717DE692DFF9C439A2969 /* VisionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F50F108CDA2DABD132216130 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63962BE9D586B9C3A7D644F4 /* AgentPrompt.swift in Sources */,
+				4EAE85954DB90979A61FFC3C /* AgentSession.swift in Sources */,
+				8C1259F73924EE149CF3D598 /* AppDelegate.swift in Sources */,
+				AC18957608D2EC99823BA425 /* BonsaiRuntime.mm in Sources */,
+				5BE72F91DDFF27E6FE130C8C /* BrowserViewController.swift in Sources */,
+				FFA47DF2EF0C84397D955EDC /* ChatImages.swift in Sources */,
+				6944B6A71EE10FFA03B363DF /* ChatMessage.swift in Sources */,
+				BDF075A85A74ED34FB20125B /* ChatScrollDiagnostics.swift in Sources */,
+				EDF51252F75C464482281FE2 /* ChatViewController.swift in Sources */,
+				0732716BB87153809F9DB37E /* DemoTimeline.swift in Sources */,
+				34C975C9F586C7FE9AC38698 /* LinuxShell.swift in Sources */,
+				F2D7EE53AA1C2DBE00D9F8ED /* ModelStore.swift in Sources */,
+				E607743F2D4904901F863351 /* PreviewJavaScript.swift in Sources */,
+				6F7CE76F59F3AEB6360CEECC /* PreviewJavaScriptDiagnostics.swift in Sources */,
+				49F9DD5DF5B615F0D6CE29B4 /* PreviewServer.swift in Sources */,
+				A8AA0411BF13AD5CB5457A74 /* RuntimeDiagnostics.swift in Sources */,
+				2DEBCC19C22568B450870C98 /* WorkshopViewController.swift in Sources */,
+				01D5662CBAD07BCE9381FF6C /* Workspace.swift in Sources */,
+				958D51D8AFEA8C0E23F80D15 /* WorkspacePanels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DCC22AD738E17BA1407E8E07 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC340FC984D180629688006A /* BonsaiPad */;
+			targetProxy = 0E1626CD3378AA829B847929 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5082D807FCBCFEC724CE0989 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ikyle.BonsaiPadTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BonsaiPad.app/BonsaiPad";
+			};
+			name = Release;
+		};
+		79089E6757100205E7151316 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		93793ED0359880EBB4311EFB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_ENTITLEMENTS = App/BonsaiPad.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/LinuxRuntime\"",
+					"\"Vendor/PrismFramework/build-apple\"",
+					"\"Vendor/Speculation\"",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/Vendor/llama.cpp/include",
+					"$(PROJECT_DIR)/Vendor/llama.cpp/ggml/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = me.ikyle.BonsaiPad;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Bridge.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				UI_USER_INTERFACE_STYLE = Dark;
+			};
+			name = Release;
+		};
+		DB730E9AC44DFF2496B75ECE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_ENTITLEMENTS = App/BonsaiPad.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/LinuxRuntime\"",
+					"\"Vendor/PrismFramework/build-apple\"",
+					"\"Vendor/Speculation\"",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/Vendor/llama.cpp/include",
+					"$(PROJECT_DIR)/Vendor/llama.cpp/ggml/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = me.ikyle.BonsaiPad;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = App/Bridge.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				UI_USER_INTERFACE_STYLE = Dark;
+			};
+			name = Debug;
+		};
+		F9CE0460D0BFAACFC3330E86 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FC3A7BAD0CFA075C1D6BBFF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ikyle.BonsaiPadTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BonsaiPad.app/BonsaiPad";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21C53E083FF413836D863457 /* Build configuration list for PBXNativeTarget "BonsaiPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB730E9AC44DFF2496B75ECE /* Debug */,
+				93793ED0359880EBB4311EFB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5B84155FD8BC3F438B6535BD /* Build configuration list for PBXNativeTarget "BonsaiPadTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC3A7BAD0CFA075C1D6BBFF5 /* Debug */,
+				5082D807FCBCFEC724CE0989 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADE559595410D25EB4B3BDEC /* Build configuration list for PBXProject "BonsaiPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9CE0460D0BFAACFC3330E86 /* Debug */,
+				79089E6757100205E7151316 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7F3E703D3DE4EE77182F8A8A /* XCLocalSwiftPackageReference "Vendor/SwiftBash" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/SwiftBash;
+		};
+		8150EC33F7D97FD3E54E3729 /* XCLocalSwiftPackageReference "Vendor/KHComponents" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/KHComponents;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1B9E091920282F92A85B63D4 /* KHComponents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KHComponents;
+		};
+		2B9054C7ED0A99D93FE48BF7 /* BashCommandKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BashCommandKit;
+		};
+		47A511A226700426A716924D /* BashSwiftScript */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BashSwiftScript;
+		};
+		71E85353E86F3BF1D67CF033 /* SwiftJSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftJSCore;
+		};
+		B9D55ACB6E311D740E734A6F /* BashInterpreter */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BashInterpreter;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 161AE2767A30EDD73471C724 /* Project object */;
+}

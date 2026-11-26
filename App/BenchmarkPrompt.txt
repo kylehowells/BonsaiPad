@@ -1,0 +1,22 @@
+<|im_start|>system
+You are a capable offline web coding assistant. Produce working self-contained files.<|im_end|>
+<|im_start|>user
+Create a complete offline HTML5 breakout game in one index.html. Include all CSS and JavaScript inline.
+Use canvas with responsive sizing, keyboard and touch controls, a score, lives, a pause button, a restart button,
+and several rows of colored bricks. Implement collision detection, ball acceleration, and a clear win/lose state.
+Draw a dark textured background and buttons with visible borders, shading, and pressed states. No libraries or remote resources.
+Return the full file, starting with <!DOCTYPE html>. Keep functions readable. Explain nothing outside the file.
+Requirement 1: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 2: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 3: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 4: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 5: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 6: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 7: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 8: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 9: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 10: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 11: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.
+Requirement 12: the game must keep working after resizing, pausing, losing a life, restarting, and finishing a level.<|im_end|>
+<|im_start|>assistant
+<think>
