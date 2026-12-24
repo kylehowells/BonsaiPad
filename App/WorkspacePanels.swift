@@ -144,7 +144,8 @@ final class ModelViewController: UIViewController {
 	@objc private func mirrorPressed() {
 		let alert: UIAlertController = UIAlertController(title: "Download from your Mac", message: "Run Scripts/serve-models.py on your Mac, then enter its local HTTP address. Models are verified against their pinned SHA-256 hashes. The optional MTP build must first be prepared on the Mac.", preferredStyle: .alert)
 		alert.addTextField(configurationHandler: { field in
-			field.text = self.store?.mirrorURL?.absoluteString ?? "http://your-mac.local:8766/"
+			field.text = self.store?.mirrorURL?.absoluteString ?? ""
+			field.placeholder = "http://your-mac.local:8766/"
 			field.keyboardType = .URL
 			field.autocapitalizationType = .none
 			field.autocorrectionType = .no

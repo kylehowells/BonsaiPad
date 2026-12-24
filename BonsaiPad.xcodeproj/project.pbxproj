@@ -91,7 +91,7 @@
 		17E495F723280E8E303F6947 /* WorkshopDebugBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopDebugBridge.swift; sourceTree = "<group>"; };
 		1856599BDA9FE35DD7436056 /* ManagedProcessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedProcessTests.swift; sourceTree = "<group>"; };
 		2124240B1B2D9AB2CDC539E4 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
-		21EAA35EFEDC239B9ADB5934 /* KHComponents */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KHComponents; path = ../../Github/KHComponents; sourceTree = SOURCE_ROOT; };
+		21EAA35EFEDC239B9ADB5934 /* KHComponents */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KHComponents; path = Vendor/KHComponents; sourceTree = SOURCE_ROOT; };
 		24754E84D69B79A0E285DD7A /* LinuxRoot.tar.gz */ = {isa = PBXFileReference; lastKnownFileType = archive.gzip; path = LinuxRoot.tar.gz; sourceTree = "<group>"; };
 		28A94F625AF5E8154D33DF4B /* managed-process.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "managed-process.py"; sourceTree = "<group>"; };
 		3116F4EA49ADA65FD4BEE426 /* PreviewJavaScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewJavaScript.swift; sourceTree = "<group>"; };
@@ -110,7 +110,7 @@
 		76C876BC433FC4BEFF1FFEA8 /* BonsaiPadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonsaiPadTests.swift; sourceTree = "<group>"; };
 		7ABE6B07471EA4D6D19E0FF3 /* BonsaiPad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BonsaiPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7CC4BD16882EF91D91C18FBD /* AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSession.swift; sourceTree = "<group>"; };
-		7ED0669EFAB313F8E637D6B9 /* server */ = {isa = PBXFileReference; lastKnownFileType = folder; name = server; path = "../../Github/App Xplorer/server"; sourceTree = SOURCE_ROOT; };
+		7ED0669EFAB313F8E637D6B9 /* server */ = {isa = PBXFileReference; lastKnownFileType = folder; name = server; path = Vendor/AppXplorer/server; sourceTree = SOURCE_ROOT; };
 		8345E665DF3B1993257AD628 /* BonsaiPadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BonsaiPadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		900A9AD5F5CDB7800BA17BC6 /* ChatScrollingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScrollingTests.swift; sourceTree = "<group>"; };
 		934843226AEC1743565F8BFF /* BonsaiPacking.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = BonsaiPacking.hpp; sourceTree = "<group>"; };
@@ -335,7 +335,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					CC340FC984D180629688006A = {
-						DevelopmentTeam = YOUR_TEAM_ID;
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -350,8 +350,8 @@
 			mainGroup = 74CF663A8B327EEFA21A2681;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				88698CAAB6B45A27A7193E78 /* XCLocalSwiftPackageReference "Vendor/AppXplorer/server" */,
-				8150EC33F7D97FD3E54E3729 /* XCLocalSwiftPackageReference "Vendor/KHComponents" */,
+				157DB971C4F96598F8F389F5 /* XCLocalSwiftPackageReference "Vendor/AppXplorer/server" */,
+				C16B632DF01D8987401D7A2D /* XCLocalSwiftPackageReference "Vendor/KHComponents" */,
 				7F3E703D3DE4EE77182F8A8A /* XCLocalSwiftPackageReference "Vendor/SwiftBash" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -518,7 +518,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -555,7 +555,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -697,17 +697,17 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		157DB971C4F96598F8F389F5 /* XCLocalSwiftPackageReference "Vendor/AppXplorer/server" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/AppXplorer/server;
+		};
 		7F3E703D3DE4EE77182F8A8A /* XCLocalSwiftPackageReference "Vendor/SwiftBash" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Vendor/SwiftBash;
 		};
-		8150EC33F7D97FD3E54E3729 /* XCLocalSwiftPackageReference "Vendor/KHComponents" */ = {
+		C16B632DF01D8987401D7A2D /* XCLocalSwiftPackageReference "Vendor/KHComponents" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Vendor/KHComponents;
-		};
-		88698CAAB6B45A27A7193E78 /* XCLocalSwiftPackageReference "Vendor/AppXplorer/server" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "Vendor/AppXplorer/server";
 		};
 /* End XCLocalSwiftPackageReference section */
 

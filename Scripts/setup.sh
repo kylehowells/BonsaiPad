@@ -2,6 +2,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p Vendor Models
+# KHComponents is an access-controlled dependency; fail before large downloads.
+if [ ! -f Vendor/KHComponents/Package.swift ]; then
+  echo 'KHComponents access is required. Place its checkout at Vendor/KHComponents; see README.md.' >&2
+  exit 1
+fi
+if [ ! -d Vendor/AppXplorer/server ]; then
+  git clone https://github.com/kylehowells/App-Xplorer.git Vendor/AppXplorer
+  git -C Vendor/AppXplorer checkout --detach 79fd46f41c09cf2dfaa3f56bb5e53bf833ef8bda
+fi
 tag=prism-b12178-03ec600
 if [ ! -d Vendor/llama.cpp ]; then
   git clone --depth 1 --branch "$tag" https://github.com/PrismML-Eng/llama.cpp.git Vendor/llama.cpp

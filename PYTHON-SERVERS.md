@@ -9,7 +9,7 @@ Verified on the physical M1 iPad Pro, iPadOS 18.6, on 26 November 2026. Both ser
 | Anagram | `/workspace/ServerExamples/Anagram` | `http://127.0.0.1:5001/` |
 | iKyle.me | `/workspace/ServerExamples/Blog` | `http://127.0.0.1:5002/blog/` |
 
-These are copies of Kyle's `iKyle.me/servers/anagram` and `iKyle.me/servers/ikyle`. The original checkout was not changed. Files are visible in iPad Files under BonsaiPad → Workspace → ServerExamples. Python packages persist separately in the app's Linux root. They are not included in a fresh app installation/seed image.
+These are copies of Kyle's `iKyle.me/servers/anagram` and `iKyle.me/servers/ikyle`. Files are visible in iPad Files under BonsaiPad → Workspace → ServerExamples. Python packages persist separately in the app's Linux root. They are not included in a fresh app installation/seed image.
 
 Anagram uses its real 9,580,544-byte dictionary database. Browser checks verified searching `listen` (enlist, inlets, listen, silent, tinsel), subwords, top results, CSS/JS and both download routes. The blog built a fresh SQLite cache **on the iPad**: 49 posts, with 10 FTS matches for `python`. Homepage, About, an article, blog index, search, RSS, JSON Feed and local styles returned HTTP 200 from the actual Preview WebKit instance. This is a development copy, not a production deployment or exhaustive test of every route. Existing production caches/game state, videos and private deployment files were not copied. External embeds still require a network connection; omitted media is unavailable offline.
 

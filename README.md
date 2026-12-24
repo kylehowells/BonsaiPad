@@ -34,15 +34,26 @@ git clone https://github.com/kylehowells/BonsaiPad.git
 cd BonsaiPad
 ```
 
-The project also uses [KHComponents](https://github.com/kylehowells/KHComponents) and [App Xplorer Server](https://github.com/kylehowells/App-Xplorer/tree/master/server) from local checkouts. Update `packages.KHComponents.path` and `packages.AppXplorer.path` in `project.yml` for your machine before running setup. Setup fetches/builds the dependencies under ignored `Vendor/`; model weights are downloaded separately and are excluded from Git.
+**Build dependency:** the UI uses [KHComponents](https://github.com/kylehowells/KHComponents), which is currently a private repository. Building this app requires authorized access to that package. This source release is not yet a self-contained public build.
+
+If you have access, clone KHComponents into `Vendor/KHComponents` (or provide a local link there). Setup fetches the public [App Xplorer Server](https://github.com/kylehowells/App-Xplorer/tree/master/server) and the remaining dependencies under ignored `Vendor/`. Model weights are downloaded separately and are excluded from Git.
 
 1. Run `Scripts/setup.sh` (Xcode 26.6 / Swift 6.3.3, XcodeGen, CMake, Ninja, Meson, and libarchive development headers). This builds the speculative driver and Linux interpreter as static iOS/simulator XCFrameworks. Linux setup downloads an Alpine image and packages on the Mac; allow several minutes for its first Go cache preparation.
-2. Open `BonsaiPad.xcodeproj`. Signing team defaults to Kyle's `YOUR_TEAM_ID`.
+2. Open `BonsaiPad.xcodeproj`. Select your own development team in Signing & Capabilities; no team is preconfigured.
 3. Run the Release scheme on the iPad. The intended build requests Increased Memory Limit and Extended Virtual Addressing.
 4. In **Model**, choose **Download models**. The app downloads both pinned GGUF files directly from Hugging Face, verifies their SHA-256 checksums, and stores them in Application Support (excluded from backup). Progress and resumable background downloads are supported.
 5. Choose **Load model**, then ask the chat to make a page or game. First load prepares and checks a faster lossless packing on-device; allow 7.6 GB of additional free storage. The original file is retained for fallback. No remote inference API is used.
 
-`Scripts/deploy.sh --download-model --run-demo --shell-test` builds, installs, starts the direct device downloads, tests the shell, and asks the actual local model to create and preview a tic-tac-toe game. The scripts target the paired USB iPad. A normal launch has no automatic demo or downloads.
+For a paired physical iPad, set your own signing/device identifiers before using the deployment helper:
+
+```sh
+export BONSAI_DEVICE_ID='<identifier from xcrun devicectl list devices>'
+export BONSAI_DEVICE_UDID='<paired device UDID used by Xcode>'
+export BONSAI_DEVELOPMENT_TEAM='<your development team ID>'
+Scripts/deploy.sh --download-model --run-demo --shell-test
+```
+
+The helper builds, installs, starts downloads, tests the shell, and submits the tic-tac-toe demo request. A normal launch has no automatic demo or downloads. Local device identifiers and signing configuration belong in your shell or ignored `.env` files; the script reads the environment and does not source `.env` automatically.
 
 For faster setup from this Mac, run `python3 Scripts/serve-models.py`, then choose **Download from Mac…** in the app's Model tab. Use `http://your-mac.local:8766/` (or the Mac's LAN address). Allow Local Network access when iPadOS asks. The mirror exposes only the two public GGUF files, supports HTTP range requests, and uses the same pinned hashes as Hugging Face. Stop it with Control-C when setup is complete. The launch equivalent is `--model-mirror http://your-mac.local:8766/ --run-demo`.
 
@@ -92,7 +103,7 @@ The local `unkernel` example is a real Linux kernel in WebAssembly, but it requi
 - llama.cpp: `PrismML-Eng/llama.cpp`, tag `prism-b12178-03ec600`, commit `03ec60072cdd32a03ae931969af62e57bfb0c8dc`; matching official iOS XCFramework. Generated runtime files under `Vendor/` can be recreated with the setup scripts.
 - SwiftBash: `94d85a9b9de6d756869ea1efdf498ac791e6c8f1`; transitive package versions are recorded by Xcode's `Package.resolved`.
 - SwiftScript is integrated through SwiftBash's `BashSwiftScript` product and shares ShellKit's IO/path/sandbox context. LinuxRunner is linked with JIT and native code emission disabled.
-- KHComponents uses Kyle's local checkout at `Vendor/KHComponents`.
+- KHComponents is supplied separately at `Vendor/KHComponents`; see the access requirement above.
 - Model manifest and checksums are in `App/ModelStore.swift` and `Models/SHA256SUMS`.
 - Inference starts with one sequence, 16K total context (separate from the 4K per-reply output budget), 128-token prompt batches, 64-token microbatches, FP16 cache, and all layers requested on Metal. Generation is streamed and cancellable. Exact evaluated prefixes are reused across turns; an edited or changed prefix clears the cache. The runtime records prompt size, reused tokens, prefill duration, generation rate, and app memory availability.
 - MTP uses one draft token with minimum confidence 0.6, a shared target model, and one recurrent-state rollback snapshot. Every proposed token is checked with the target sampler. Rejected drafts are removed from both contexts. The driver preserves prefix reuse and enforces the output budget. This uses the fork's common speculative implementation, not DSpark or a remote drafter.
@@ -185,4 +196,6 @@ See `STATUS.md` for the latest observed build/deployment/inference results and r
 - [LinuxRunner](https://github.com/mxhm11cr/LinuxRunner)
 - [unkernel](https://github.com/pithings/unkernel)
 
-UI references: Synaptic's transcript/composer and KHComponents. Agent-loop references: local pi / oh-my-pi. No existing reference repositories were modified.
+## Licensing and attribution
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [RUNTIMES.md](RUNTIMES.md) for component sources and existing license declarations. `Models/LICENSE` is the upstream model license, not a blanket app license. A repository-wide license for the remaining original app source has not been specified.
