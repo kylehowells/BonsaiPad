@@ -100,7 +100,7 @@ extension AgentSessionDelegate {
 						try Task.checkCancellation()
 						self.messages[index].kind = "tool"
 						self.status = "Running \(tool.name)…"
-						DemoTimeline.record("tool_started", fields: ["tool_name": tool.name, "assistant_message_index": index, "arguments": tool.value])
+						DemoTimeline.record("tool_started", fields: ["tool_name": tool.name, "assistant_message_index": index, "arguments": tool.arguments])
 						self.changed()
 						let result: AgentToolResult = try await self.executeTool(tool)
 						DemoTimeline.record("tool_completed", fields: ["tool_name": tool.name, "assistant_message_index": index])
@@ -173,8 +173,15 @@ extension AgentSessionDelegate {
 	private func executeTextTool(_ tool: ToolInvocation) async throws -> String {
 		switch tool.name {
 		case "bash": return await self.shell.run(tool.value)
+		case "process":
+			try Task.checkCancellation()
+			let result: String = await BackgroundProcesses.shared.run(tool.parameters)
+			try Task.checkCancellation()
+			return result
 		case "preview":
-			_ = try AppPaths.resolve(tool.value)
+			if let url: URL = URL(string: tool.value), url.scheme != nil {
+				guard url.scheme == "http", ["localhost", "127.0.0.1", "::1", "[::1]"].contains(url.host?.lowercased() ?? "") else { return "Preview requires a workspace path or localhost HTTP URL." }
+			} else { _ = try AppPaths.resolve(tool.value) }
 			self.delegate?.agentSession(self, preview: tool.value)
 			try await Task.sleep(nanoseconds: 1_000_000_000)
 			return "Opened \(tool.value). Recent browser/server logs:\n" + String(EventLog.shared.browserText().suffix(8000))
@@ -184,7 +191,7 @@ extension AgentSessionDelegate {
 			let result: String = await delegate.agentSession(self, evaluatePreviewJavaScript: tool.value)
 			try Task.checkCancellation()
 			return result
-		default: return "Unknown tool. Available: bash, preview, preview_js, preview_snapshot, browser_logs."
+		default: return "Unknown tool. Available: bash, process, preview, preview_js, preview_snapshot, browser_logs."
 		}
 	}
 	// Exercises the actual prompt, decoder, parser, and tool executor without replacing the user's conversation.

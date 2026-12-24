@@ -50,6 +50,7 @@ final class WorkshopViewController: UIViewController, AgentSessionDelegate, Mode
 	let modelPanel: ModelViewController = ModelViewController()
 	private var keyboardHeight: CGFloat = 0
 	private var autoStarted: Bool = false
+	private var debugBridge: WorkshopDebugBridge?
 	private var setupConfigured: Bool = false
 	private var demoStartTimer: Timer?
 	private var demoMessageTimer: Timer?
@@ -67,6 +68,15 @@ final class WorkshopViewController: UIViewController, AgentSessionDelegate, Mode
 		self.modelPanel.agent = self.agent
 		self.chat.agent = self.agent
 		self.preview.server = self.server
+		if ProcessInfo.processInfo.arguments.contains("--app-xplorer") {
+			let bridge: WorkshopDebugBridge = WorkshopDebugBridge(executeTool: { [weak self] call in
+				guard let self, let tool: ToolInvocation = AgentPrompt.tool(in: call) else { return "Invalid tool call" }
+				do { return try await self.agent.execute(tool) } catch { return error.localizedDescription }
+			}, openPreview: { [weak self] path in self?.showPreview(path) }, evaluatePreview: { [weak self] script in await self?.preview.evaluateJavaScript(script) ?? "Preview unavailable" })
+			self.debugBridge = bridge
+			do { try bridge.install(on: self.server) } catch { EventLog.shared.append("App Xplorer: \(error.localizedDescription)") }
+		}
+		else { try? FileManager.default.removeItem(at: AppPaths.diagnostics.appendingPathComponent("app-xplorer.json")) }
 		do { try self.server.start() } catch { EventLog.shared.append("HTTP startup failed: \(error)") }
 		let controllers: [UIViewController] = [self.files, self.preview, self.browserLogs, self.console, self.terminal, self.modelPanel]
 		for (index, pair) in zip(["Files", "Preview", "Browser Logs", "App Console", "Terminal", "Model"], ["folder.fill", "globe", "list.bullet.rectangle", "text.alignleft", "terminal.fill", "cpu"]).enumerated() {

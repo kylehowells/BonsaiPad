@@ -4,6 +4,8 @@ import UniformTypeIdentifiers
 
 /// Serves workspace resources from loopback, preserving browser URL and fetch semantics.
 final class PreviewServer {
+	/// Enabled explicitly for paired-device development; never a normal launch.
+	var developmentHandler: ((String) -> (status: Int, type: String, body: Data)?)?
 	private let queue: DispatchQueue = DispatchQueue(label: "Bonsai.PreviewHTTP")
 	private var listener: NWListener?
 	private(set) var port: UInt16 = 8787
@@ -37,6 +39,10 @@ final class PreviewServer {
 		let parts: [Substring] = (request.components(separatedBy: "\r\n").first ?? "").split(separator: " ")
 		guard parts.count >= 2 else { connection.cancel(); return }
 		let method: String = String(parts[0])
+		if let response = self.developmentHandler?(String(parts[1])) {
+			self.send(connection, status: "\(response.status) \(response.status == 200 ? "OK" : "Error")", type: response.type, body: response.body, method: method)
+			return
+		}
 		let rawPath: String = String(parts[1]).components(separatedBy: "?")[0]
 		var path: String = (rawPath.removingPercentEncoding ?? rawPath).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 		if path.isEmpty { path = "index.html" }
@@ -59,6 +65,9 @@ final class PreviewServer {
 			body = Data("Cannot serve \(path): \(error.localizedDescription)".utf8)
 		}
 		EventLog.shared.append("HTTP \(method) /\(path) → \(status) (\(body.count) bytes)")
+		self.send(connection, status: status, type: type, body: body, method: method)
+	}
+	private func send(_ connection: NWConnection, status: String, type: String, body: Data, method: String) {
 		let header: String = "HTTP/1.1 \(status)\r\nContent-Type: \(type)\r\nContent-Length: \(body.count)\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n"
 		var response: Data = Data(header.utf8)
 		if method != "HEAD" { response.append(body) }

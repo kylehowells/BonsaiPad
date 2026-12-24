@@ -8,17 +8,23 @@ packages:
     path: Vendor/KHComponents
   SwiftBash:
     path: Vendor/SwiftBash
+  AppXplorer:
+    path: Vendor/AppXplorer/server
 targets:
   BonsaiPad:
     type: application
     platform: iOS
     sources:
+      - path: Resources/managed-process.py
+        buildPhase: resources
       - path: App
         excludes: [BonsaiLinux.c]
       - path: Vendor/LinuxRuntime/LinuxRoot.tar.gz
         buildPhase: resources
     dependencies:
       - package: KHComponents
+      - package: AppXplorer
+        product: AppXplorerServer
       - package: SwiftBash
         products: [BashInterpreter, BashCommandKit, SwiftJSCore, BashSwiftScript]
       - framework: Vendor/PrismFramework/build-apple/llama.xcframework
@@ -31,6 +37,7 @@ targets:
       - sdk: libarchive.tbd
     settings:
       base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         PRODUCT_BUNDLE_IDENTIFIER: me.ikyle.BonsaiPad
         DEVELOPMENT_TEAM: YOUR_TEAM_ID
         CODE_SIGN_STYLE: Automatic

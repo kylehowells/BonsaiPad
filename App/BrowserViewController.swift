@@ -26,7 +26,7 @@ final class BrowserViewController: UIViewController, WKScriptMessageHandler, WKN
 		self.address.borderStyle = .roundedRect
 		self.address.autocorrectionType = .no
 		self.address.autocapitalizationType = .none
-		self.address.accessibilityLabel = "Preview file path"
+		self.address.accessibilityLabel = "Preview file path or localhost URL"
 		self.reloadButton.addTarget(self, action: #selector(self.reloadPage), for: .touchUpInside)
 		self.goButton.addTarget(self, action: #selector(self.go), for: .touchUpInside)
 		for view: UIView in [self.webView, self.address, self.reloadButton, self.goButton] { self.view.addSubview(view) }
@@ -41,6 +41,11 @@ final class BrowserViewController: UIViewController, WKScriptMessageHandler, WKN
 	func open(_ path: String) {
 		self.loadViewIfNeeded()
 		self.address.text = path
+		if let url: URL = URL(string: path), url.scheme != nil {
+			guard url.scheme == "http", ["localhost", "127.0.0.1", "::1", "[::1]"].contains(url.host?.lowercased() ?? "") else { EventLog.shared.append("Preview requires a workspace path or localhost HTTP URL."); return }
+			self.webView.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData))
+			return
+		}
 		guard let base: URL = self.server?.baseURL, (try? AppPaths.resolve(path)) != nil else { return }
 		let url: URL = base.appendingPathComponent(path.hasPrefix("/workspace/") ? String(path.dropFirst(11)) : path)
 		self.webView.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData))

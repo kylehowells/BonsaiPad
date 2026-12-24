@@ -2,6 +2,23 @@ import XCTest
 @testable import BonsaiPad
 
 @MainActor final class PreviewJavaScriptTests: XCTestCase {
+	func testLoopbackServerURLsAndRootedFetchWorkAlongsideWorkspacePaths() async throws {
+		let fixture: Fixture = try await self.fixture(port: 18806)
+		defer { try? FileManager.default.removeItem(at: fixture.root) }
+		let url: URL = fixture.server.baseURL.appendingPathComponent(fixture.relative)
+		fixture.browser.open(url.absoluteString)
+		let report: [String: Any] = try self.object(await fixture.browser.evaluateJavaScript("return {url:location.href,answer:(await(await fetch('./data.json')).json()).answer};"))
+		XCTAssertEqual(report["ok"] as? Bool, true)
+		let result: [String: Any] = try XCTUnwrap(report["result"] as? [String: Any])
+		XCTAssertEqual(result["url"] as? String, url.absoluteString)
+		XCTAssertEqual(result["answer"] as? Int, 42)
+		fixture.browser.open("https://example.com/")
+		let rejected: [String: Any] = try self.object(await fixture.browser.evaluateJavaScript("return location.href;"))
+		XCTAssertEqual(rejected["result"] as? String, url.absoluteString)
+		fixture.browser.open(fixture.relative)
+		let restored: [String: Any] = try self.object(await fixture.browser.evaluateJavaScript("return document.title;"))
+		XCTAssertEqual(restored["result"] as? String, "JS tool fixture")
+	}
 	func testToolParserPreservesJavaScriptAndCallOrder() throws {
 		let script: String = "const labels = [...document.querySelectorAll('button')].map(b => b.textContent);\nreturn {labels, less: 1 < 2, quotes: '\"hello\"'};"
 		let calls: [ToolInvocation] = AgentPrompt.tools(in: "<tool_call><function=preview><parameter=path>index.html</parameter></function></tool_call>\n<tool_call><function=preview_js><parameter=script>\n\(script)\n</parameter></function></tool_call>")

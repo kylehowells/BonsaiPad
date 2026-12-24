@@ -1,24 +1,59 @@
+# Build products and downloaded dependencies
 DerivedData/
 SimulatorData/
 Vendor/
-*.gguf
-*.safetensors
-Models/*.bin
-Models/*.onnx
-Models/*.pt
-Models/*.pth
 build/
 Build/
 .build/
 *.app/
 *.xcarchive/
+*.xcframework/
+*.xcresult/
+*.dSYM/
 *.ipa
+
+# Model weights; keep licenses, manifests and checksums under Models/
+*.gguf
+*.safetensors
+*.gguf.part
+*.gguf.partial
+*.gguf.download
+Models/**/*.bin
+Models/**/*.onnx
+Models/**/*.pt
+Models/**/*.pth
+Models/**/*.incomplete
+Models/**/*.pending
+
+# Generated evidence, experiments, recordings and logs
 Evidence/
 Experiments/
 *.mp4
 *.mov
 *.m4v
+*.log
+*.log.*
+
+# Local environments and caches
+.venv/
+venv/
+.tox/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local credentials; sanitized templates may be committed
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Per-user Xcode and macOS state
 *.xcuserstate
 xcuserdata/
 .DS_Store
-__pycache__/
