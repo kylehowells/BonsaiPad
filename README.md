@@ -12,7 +12,7 @@ Chat with a local 27B model, let it write and run code, and try the results in a
 
 The local agent writes the game, opens Preview, injects JavaScript to play and test it, checks browser logs, and captures a screenshot for its vision model. The [demo media notes](docs/media/README.md) describe the recording and GIF export.
 
-More background on [Kyle’s blog, ikyle.me](https://ikyle.me/blog/). The accompanying **Offline Coding Agent on iPad** article is currently unpublished.
+Read the accompanying article: [Offline Coding Agent on iPad](https://ikyle.me/blog/2026/offline-coding-agent-on-ipad).
 
 ## What it can do
 
