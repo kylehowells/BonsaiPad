@@ -1,8 +1,40 @@
-# Bonsai Workshop for iPad
+# BonsaiPad
 
-An offline coding-agent demo for Kyle's 1 TB M1 iPad Pro (16 GB RAM, iPadOS 18.6). The app uses the AtomicChat Ternary Bonsai 2.5 27B Uncensored checkpoint, running in-process through PrismML's Metal-enabled llama.cpp fork. A lossless PQ2 packing preserves its exact weight values while improving Metal generation speed. The optional compatible base-model MTP head provides speculative decoding.
+**An offline coding agent and web-development workspace for iPad.**
+
+Chat with a local 27B model, let it write and run code, and try the results in a live browser—all on the iPad. The app, shown as **Bonsai Workshop** in the recording, combines a chat pane with tabs for files, Preview, browser logs, a terminal and model controls. Once the model and runtime assets are installed, inference and the bundled coding tools work offline.
+
+## Demo
+
+![BonsaiPad generating a tic-tac-toe game, playing it through live JavaScript tools, inspecting browser logs and taking a screenshot on an M1 iPad Pro](docs/media/bonsaipad-demo.gif)
+
+*15-second excerpt from the physical iPad demo: code generation, game testing, then screenshot inspection. Generation is accelerated; the game interactions retain normal speed. The original elapsed-time counter is preserved and jumps between the selected moments.*
+
+The local agent writes the game, opens Preview, injects JavaScript to play and test it, checks browser logs, and captures a screenshot for its vision model. The [demo media notes](docs/media/README.md) describe the recording and GIF export.
+
+More background on [Kyle’s blog, ikyle.me](https://ikyle.me/blog/). The accompanying **Offline Coding Agent on iPad** article is currently unpublished.
+
+## What it can do
+
+- **Create and edit a workspace:** browse folders, edit source, view images/SVGs/documents, and share files through the iPad Files app.
+- **Run real scripts and compilers:** CPython with SQLite and subprocesses, Lua, Go, GCC/TinyCC and make inside interpreted Alpine ARM64 userspace, alongside SwiftBash, JavaScriptCore and SwiftScript.
+- **Build and debug websites:** localhost HTTP Preview, live DOM/JavaScript tools, browser console/error logs, and screenshots fed back to the local vision model.
+- **Keep development servers running:** managed background processes with start/status/logs/stop/list actions. Flask sites, including the iKyle.me blog, have been tested on-device.
+
+This is a development prototype tested on Kyle's **1 TB M1 iPad Pro with 16 GB RAM, running iPadOS 18.6**. Operation on an 8 GB iPad has not been established. The app uses the AtomicChat Ternary Bonsai 2.5 27B Uncensored checkpoint through PrismML's Metal-enabled llama.cpp fork, with lossless PQ2 packing and an optional compatible MTP prediction head. The matched short-context benchmark reaches about **6.1 tokens/second**; see [measured performance](#speed-experiments) for workload and limitations.
+
+[Build and run](#build-and-run) · [Local Python servers](PYTHON-SERVERS.md) · [Runtime sources and licenses](RUNTIMES.md) · [Device verification](STATUS.md)
 
 ## Build and run
+
+Clone the repository on a Mac with Xcode and an Apple development signing setup:
+
+```sh
+git clone https://github.com/kylehowells/BonsaiPad.git
+cd BonsaiPad
+```
+
+The project also uses [KHComponents](https://github.com/kylehowells/KHComponents) and [App Xplorer Server](https://github.com/kylehowells/App-Xplorer/tree/master/server) from local checkouts. Update `packages.KHComponents.path` and `packages.AppXplorer.path` in `project.yml` for your machine before running setup. Setup fetches/builds the dependencies under ignored `Vendor/`; model weights are downloaded separately and are excluded from Git.
 
 1. Run `Scripts/setup.sh` (Xcode 26.6 / Swift 6.3.3, XcodeGen, CMake, Ninja, Meson, and libarchive development headers). This builds the speculative driver and Linux interpreter as static iOS/simulator XCFrameworks. Linux setup downloads an Alpine image and packages on the Mac; allow several minutes for its first Go cache preparation.
 2. Open `BonsaiPad.xcodeproj`. Signing team defaults to Kyle's `YOUR_TEAM_ID`.
@@ -51,13 +83,13 @@ Python is full Alpine CPython with its standard library (JSON, CSV, SQLite, path
 
 LinuxRunner executes Linux ARM64 instructions and implements Linux system calls in-process. It is **Linux userspace, not a booted Linux kernel or hardware VM**. Compatible Alpine packages can be installed with `linux -c 'apk add …'` while online, or from local `.apk` files offline. This does not imply every package, service, compiler, or syscall will work. Guest execution is slower than native code. Foreground commands have a 120-second limit, bounded captured output, and process-group cancellation. The agent’s `process` tool starts managed background jobs with status, rotating logs, and explicit stop. Chat Stop cancels foreground work while managed services remain available. Interactive PTYs and automatic server restart are not implemented. Servers require the app to remain active; see the local-server setup above. Stop cancels the running command. A guest PID 1 failure requires restarting the app rather than terminating the app process.
 
-The ~140 MB compressed seed image is bundled for offline first use and imports to roughly 460 MB on disk; it is excluded from Git along with compiled libraries. Its Go cache is prepared on the Mac. `Scripts/build-linux.sh` reproduces the pinned interpreter and builds a seed with Python, pip, Lua, Go, GCC, make, and TinyCC including its development/static runtime files. The source reference is local `Example-Projects/LinuxRunner`, pinned at `e3bcd4e1a65609526f8053fe574709c910034213`. LinuxRunner/iSH's GPL and iOS distribution exception apply; upstream license/source links are recorded in `RUNTIMES.md`.
+The ~140 MB compressed seed image is bundled for offline first use and imports to roughly 460 MB on disk; it is excluded from Git along with compiled libraries. Its Go cache is prepared on the Mac. `Scripts/build-linux.sh` reproduces the pinned interpreter and builds a seed with Python, pip, Lua, Go, GCC, make, and TinyCC including its development/static runtime files. The interpreter source is [LinuxRunner](https://github.com/mxhm11cr/LinuxRunner), pinned at `e3bcd4e1a65609526f8053fe574709c910034213`. LinuxRunner/iSH's GPL and iOS distribution exception apply; upstream license/source links are recorded in `RUNTIMES.md`.
 
 The local `unkernel` example is a real Linux kernel in WebAssembly, but it requires JSPI. The physical iPad on iPadOS 18.6 reports both `WebAssembly.Suspending` and `WebAssembly.promising` unavailable, so it cannot boot that project unchanged. WasmerShell's current iOS package requires iOS 27. The local SwiftPython example is an old macOS Python bridge, and micropython-wasm is a limited MicroPython WASI binary plus a desktop Wasmtime host; neither supplies a ready full CPython environment on this iPad.
 
 ## Runtime and agent
 
-- llama.cpp: `PrismML-Eng/llama.cpp`, tag `prism-b12178-03ec600`, commit `03ec60072cdd32a03ae931969af62e57bfb0c8dc`; matching official iOS XCFramework. The previous runtime and app remain under `Vendor/PrismFramework-baseline` and `Vendor/SpeedRuntime/Baseline-BonsaiPad.app` for local comparisons.
+- llama.cpp: `PrismML-Eng/llama.cpp`, tag `prism-b12178-03ec600`, commit `03ec60072cdd32a03ae931969af62e57bfb0c8dc`; matching official iOS XCFramework. Generated runtime files under `Vendor/` can be recreated with the setup scripts.
 - SwiftBash: `94d85a9b9de6d756869ea1efdf498ac791e6c8f1`; transitive package versions are recorded by Xcode's `Package.resolved`.
 - SwiftScript is integrated through SwiftBash's `BashSwiftScript` product and shares ShellKit's IO/path/sandbox context. LinuxRunner is linked with JIT and native code emission disabled.
 - KHComponents uses Kyle's local checkout at `Vendor/KHComponents`.
@@ -114,9 +146,9 @@ The matched iPad test uses a fixed 471-token coding prompt, 256 greedy output to
 
 `App/BonsaiPacking.hpp` streams the on-device PTQ1 → PQ2 conversion. `Scripts/repack-bonsai.py` independently checks all 26,869,760,000 converted values against the C reference decoders; all other tensors are copied unchanged. Its output and the native converter have byte-identical tensor data. Native-file SHA-256 is pinned in `ModelStore`.
 
-The Python model utilities use the fork's `gguf-py` plus `Scripts/model-tools-requirements.txt`; install those requirements in a virtual environment. The tested environment is already in `Vendor/SpeedRuntime/venv`, and the matching M1 Max runtime is in `Vendor/SpeedRuntime/llama-prism-b12178-03ec600`.
+The Python model utilities use the fork's `gguf-py` plus `Scripts/model-tools-requirements.txt`; install those requirements in a virtual environment. A local virtual environment and native benchmark builds are development artifacts and are excluded from Git.
 
-The experimental MTP file is **locally assembled**, not a published AtomicChat model: `Scripts/append-mtp-head.py` copies the 15 compatible `blk.64.*` prediction-head tensors from the base model's `Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf` into the Python-repacked uncensored PQ2 model. It verifies that all 851 target tensors remain byte-identical and that the Hadamard metadata agrees. Both source revisions are pinned in the model manifest and experiment records. The assembled file is 7,492,338,944 bytes, SHA-256 `959c83c8437be459a69fb1b39d48c35312f134efc2d063b361a68857178a5fd0`. The app checks that hash when downloading from the Mac. All source files are already in `Models/` on this Mac.
+The experimental MTP file is **locally assembled**, not a published AtomicChat model: `Scripts/append-mtp-head.py` copies the 15 compatible `blk.64.*` prediction-head tensors from the base model's `Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf` into the Python-repacked uncensored PQ2 model. It verifies that all 851 target tensors remain byte-identical and that the Hadamard metadata agrees. Both source revisions are pinned in the model manifest and experiment records. The assembled file is 7,492,338,944 bytes, SHA-256 `959c83c8437be459a69fb1b39d48c35312f134efc2d063b361a68857178a5fd0`. The app checks that hash when downloading from the Mac. Obtain the source weight files separately under `Models/` before conversion; they are excluded from Git.
 
 For a device comparison, use `--load-model --benchmark` (256 tokens × 3, no cache reuse), add `--original-model` for compact packing or `--no-mtp` for PQ2 without speculation, and `--mtp` to force the assembled MTP build. `--enable-mtp` / `--disable-mtp` persist the preference also exposed in the Model tab. `--mtp-mirror http://your-mac.local:8766/ --load-model --mtp` installs the optional build. `--cache-test --agent-smoke` checks cache reuse and a real tool loop without replacing the user's conversation.
 
